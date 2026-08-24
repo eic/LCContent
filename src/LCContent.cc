@@ -1,8 +1,8 @@
 /**
- *  @file   larpandoracontent/LArContent.cc
+ *  @file   LCContent/src/LCContent.cc
  *
- *  @brief  Factory implementations for content intended for use with particle flow reconstruction at an e+e- linear
- * collider
+ *  @brief  Factory implementations for content intended for use with particle flow reconstruction at EIC
+ *          (Electron-Ion Collider). Adapted from LCContent for lepton colliders.
  *
  *  $Log: $
  */
@@ -10,44 +10,24 @@
 #include "Pandora/Algorithm.h"
 #include "Pandora/Pandora.h"
 
-#include "LCCheating/CheatingClusterCleaningAlgorithm.h"
-#include "LCCheating/CheatingParticleIDAlgorithm.h"
-#include "LCCheating/CheatingTrackToClusterMatching.h"
-#include "LCCheating/PerfectClusteringAlgorithm.h"
-#include "LCCheating/PerfectFragmentRemovalAlgorithm.h"
-#include "LCCheating/PerfectParticleFlowAlgorithm.h"
-
+// Core clustering algorithms
 #include "LCClustering/ClusteringParentAlgorithm.h"
 #include "LCClustering/ConeClusteringAlgorithm.h"
 #include "LCClustering/ForcedClusteringAlgorithm.h"
 
-#include "LCFragmentRemoval/BeamHaloMuonRemovalAlgorithm.h"
-#include "LCFragmentRemoval/MainFragmentRemovalAlgorithm.h"
-#include "LCFragmentRemoval/MergeSplitPhotonsAlgorithm.h"
-#include "LCFragmentRemoval/NeutralFragmentRemovalAlgorithm.h"
-#include "LCFragmentRemoval/PhotonFragmentMergingAlgorithm.h"
-#include "LCFragmentRemoval/PhotonFragmentRemovalAlgorithm.h"
-#include "LCFragmentRemoval/RecoPhotonFragmentMergingAlgorithm.h"
-
-#include "LCMonitoring/ClusterComparisonAlgorithm.h"
-#include "LCMonitoring/DumpPfosMonitoringAlgorithm.h"
-#include "LCMonitoring/EfficiencyMonitoringAlgorithm.h"
-#include "LCMonitoring/VisualMonitoringAlgorithm.h"
-
+// Particle identification algorithms
 #include "LCParticleId/FinalParticleIdAlgorithm.h"
 #include "LCParticleId/MuonReconstructionAlgorithm.h"
 #include "LCParticleId/PhotonReconstructionAlgorithm.h"
 #include "LCParticleId/PhotonRecoveryAlgorithm.h"
 #include "LCParticleId/PhotonSplittingAlgorithm.h"
 
-#include "LCPersistency/LCEventReadingAlgorithm.h"
-#include "LCPersistency/LCEventWritingAlgorithm.h"
-
-#include "LCPfoConstruction/CLICPfoSelectionAlgorithm.h"
+// PFO construction algorithms
 #include "LCPfoConstruction/PfoCreationAlgorithm.h"
 #include "LCPfoConstruction/PfoCreationParentAlgorithm.h"
 #include "LCPfoConstruction/V0PfoCreationAlgorithm.h"
 
+// Plugins for detector-specific functions
 #include "LCPlugins/LCBFieldPlugin.h"
 #include "LCPlugins/LCEnergyCorrectionPlugins.h"
 #include "LCPlugins/LCParticleIdPlugins.h"
@@ -55,38 +35,14 @@
 #include "LCPlugins/LCShowerProfilePlugin.h"
 #include "LCPlugins/LCSoftwareCompensation.h"
 
-#include "LCReclustering/ExitingTrackAlg.h"
-#include "LCReclustering/ForceSplitTrackAssociationsAlg.h"
-#include "LCReclustering/ResolveTrackAssociationsAlg.h"
-#include "LCReclustering/SplitMergedClustersAlg.h"
-#include "LCReclustering/SplitTrackAssociationsAlg.h"
-#include "LCReclustering/TrackDrivenAssociationAlg.h"
-#include "LCReclustering/TrackDrivenMergingAlg.h"
-
-#include "LCTopologicalAssociation/BackscatteredTracks2Algorithm.h"
-#include "LCTopologicalAssociation/BackscatteredTracksAlgorithm.h"
-#include "LCTopologicalAssociation/BrokenTracksAlgorithm.h"
-#include "LCTopologicalAssociation/ConeBasedMergingAlgorithm.h"
-#include "LCTopologicalAssociation/HighEnergyPhotonRecoveryAlgorithm.h"
-#include "LCTopologicalAssociation/IsolatedHitMergingAlgorithm.h"
-#include "LCTopologicalAssociation/LoopingTracksAlgorithm.h"
-#include "LCTopologicalAssociation/MipPhotonSeparationAlgorithm.h"
-#include "LCTopologicalAssociation/MuonClusterAssociationAlgorithm.h"
-#include "LCTopologicalAssociation/MuonPhotonSeparationAlgorithm.h"
-#include "LCTopologicalAssociation/ProximityBasedMergingAlgorithm.h"
-#include "LCTopologicalAssociation/ShowerMipMerging2Algorithm.h"
-#include "LCTopologicalAssociation/ShowerMipMerging3Algorithm.h"
-#include "LCTopologicalAssociation/ShowerMipMerging4Algorithm.h"
-#include "LCTopologicalAssociation/ShowerMipMergingAlgorithm.h"
-#include "LCTopologicalAssociation/SoftClusterMergingAlgorithm.h"
-#include "LCTopologicalAssociation/TopologicalAssociationParentAlgorithm.h"
-
+// Track-cluster association algorithms
 #include "LCTrackClusterAssociation/LoopingTrackAssociationAlgorithm.h"
 #include "LCTrackClusterAssociation/TrackClusterAssociationAlgorithm.h"
 #include "LCTrackClusterAssociation/TrackRecoveryAlgorithm.h"
 #include "LCTrackClusterAssociation/TrackRecoveryHelixAlgorithm.h"
 #include "LCTrackClusterAssociation/TrackRecoveryInteractionsAlgorithm.h"
 
+// Utility algorithms for input preparation
 #include "LCUtility/CaloHitPreparationAlgorithm.h"
 #include "LCUtility/ClusterPreparationAlgorithm.h"
 #include "LCUtility/EventPreparationAlgorithm.h"
@@ -96,88 +52,30 @@
 
 #include "LCContent.h"
 
+// Macro defining the minimal EIC algorithm set
 #define LC_ALGORITHM_LIST(d)                                                                                               \
-  d("CheatingClusterCleaning", CheatingClusterCleaningAlgorithm) d("CheatingParticleID", CheatingParticleIDAlgorithm) d(   \
-      "CheatingTrackToClusterMatching",                                                                                    \
-      CheatingTrackToClusterMatching) d("PerfectClustering",                                                               \
-                                        PerfectClusteringAlgorithm) d("PerfectFragmentRemoval",                            \
-                                                                      PerfectFragmentRemovalAlgorithm)                     \
-      d("PerfectParticleFlow", PerfectParticleFlowAlgorithm) d("ClusteringParent", ClusteringParentAlgorithm) d(           \
-          "ConeClustering", ConeClusteringAlgorithm) d("ForcedClustering",                                                 \
-                                                       ForcedClusteringAlgorithm) d("BeamHaloMuonRemoval",                 \
-                                                                                    BeamHaloMuonRemovalAlgorithm)          \
-          d("MainFragmentRemoval", MainFragmentRemovalAlgorithm) d("MergeSplitPhotons", MergeSplitPhotonsAlgorithm) d(     \
-              "NeutralFragmentRemoval",                                                                                    \
-              NeutralFragmentRemovalAlgorithm) d("PhotonFragmentMerging",                                                  \
-                                                 PhotonFragmentMergingAlgorithm) d("PhotonFragmentRemoval",                \
-                                                                                   PhotonFragmentRemovalAlgorithm)         \
-              d("RecoPhotonFragmentMerging", RecoPhotonFragmentMergingAlgorithm) d(                                        \
-                  "ClusterComparison",                                                                                     \
-                  ClusterComparisonAlgorithm) d("DumpPfosMonitoring",                                                      \
-                                                DumpPfosMonitoringAlgorithm) d("EfficiencyMonitoring",                     \
-                                                                               EfficiencyMonitoringAlgorithm)              \
-                  d("VisualMonitoring", VisualMonitoringAlgorithm) d("FinalParticleId", FinalParticleIdAlgorithm) d(       \
-                      "MuonReconstruction",                                                                                \
-                      MuonReconstructionAlgorithm) d("PhotonReconstruction",                                               \
-                                                     PhotonReconstructionAlgorithm) d("PhotonRecovery",                    \
-                                                                                      PhotonRecoveryAlgorithm)             \
-                      d("PhotonSplitting", PhotonSplittingAlgorithm) d("LCEventReading", LCEventReadingAlgorithm) d(       \
-                          "LCEventWriting",                                                                                \
-                          LCEventWritingAlgorithm) d("CLICPfoSelection",                                                   \
-                                                     CLICPfoSelectionAlgorithm) d("PfoCreation", PfoCreationAlgorithm)     \
-                          d("PfoCreationParent", PfoCreationParentAlgorithm) d("V0PfoCreation", V0PfoCreationAlgorithm) d( \
-                              "ExitingTrack",                                                                              \
-                              ExitingTrackAlg) d("ForceSplitTrackAssociations",                                            \
-                                                 ForceSplitTrackAssociationsAlg) d("ResolveTrackAssociations",             \
-                                                                                   ResolveTrackAssociationsAlg)            \
-                              d("SplitMergedClusters", SplitMergedClustersAlg) d(                                          \
-                                  "SplitTrackAssociations",                                                                \
-                                  SplitTrackAssociationsAlg) d("TrackDrivenAssociation",                                   \
-                                                               TrackDrivenAssociationAlg) d("TrackDrivenMerging",          \
-                                                                                            TrackDrivenMergingAlg)         \
-                                  d("BackscatteredTracks", BackscatteredTracksAlgorithm) d(                                \
-                                      "BackscatteredTracks2", BackscatteredTracks2Algorithm) d("BrokenTracks",             \
-                                                                                               BrokenTracksAlgorithm)      \
-                                      d("ConeBasedMerging", ConeBasedMergingAlgorithm) d(                                  \
-                                          "HighEnergyPhotonRecovery",                                                      \
-                                          HighEnergyPhotonRecoveryAlgorithm) d("IsolatedHitMerging",                       \
-                                                                               IsolatedHitMergingAlgorithm)                \
-                                          d("LoopingTracks", LoopingTracksAlgorithm) d(                                    \
-                                              "MipPhotonSeparation",                                                       \
-                                              MipPhotonSeparationAlgorithm) d("MuonPhotonSeparation",                      \
-                                                                              MuonPhotonSeparationAlgorithm)               \
-                                              d("MuonClusterAssociation", MuonClusterAssociationAlgorithm) d(              \
-                                                  "ProximityBasedMerging",                                                 \
-                                                  ProximityBasedMergingAlgorithm) d("ShowerMipMerging",                    \
-                                                                                    ShowerMipMergingAlgorithm)             \
-                                                  d("ShowerMipMerging2", ShowerMipMerging2Algorithm) d(                    \
-                                                      "ShowerMipMerging3",                                                 \
-                                                      ShowerMipMerging3Algorithm) d("ShowerMipMerging4",                   \
-                                                                                    ShowerMipMerging4Algorithm)            \
-                                                      d("SoftClusterMerging", SoftClusterMergingAlgorithm) d(              \
-                                                          "TopologicalAssociationParent",                                  \
-                                                          TopologicalAssociationParentAlgorithm)                           \
-                                                          d("LoopingTrackAssociation",                                     \
-                                                            LoopingTrackAssociationAlgorithm) d("TrackRecovery",           \
-                                                                                                TrackRecoveryAlgorithm)    \
-                                                              d("TrackRecoveryHelix", TrackRecoveryHelixAlgorithm) d(      \
-                                                                  "TrackRecoveryInteractions",                             \
-                                                                  TrackRecoveryInteractionsAlgorithm)                      \
-                                                                  d("TrackClusterAssociation",                             \
-                                                                    TrackClusterAssociationAlgorithm)                      \
-                                                                      d("CaloHitPreparation",                              \
-                                                                        CaloHitPreparationAlgorithm)                       \
-                                                                          d("ClusterPreparation",                          \
-                                                                            ClusterPreparationAlgorithm)                   \
-                                                                              d("EventPreparation",                        \
-                                                                                EventPreparationAlgorithm)                 \
-                                                                                  d("PfoPreparation",                      \
-                                                                                    PfoPreparationAlgorithm)               \
-                                                                                      d("TrackPreparation",                \
-                                                                                        TrackPreparationAlgorithm)         \
-                                                                                          d("TrainingSoftwareCompensa"     \
-                                                                                            "tion",                        \
-                                                                                            TrainingSoftwareCompensation)
+  d("ClusteringParent", ClusteringParentAlgorithm)                                                                         \
+      d("ConeClustering", ConeClusteringAlgorithm)                                                                         \
+      d("ForcedClustering", ForcedClusteringAlgorithm)                                                                     \
+      d("FinalParticleId", FinalParticleIdAlgorithm)                                                                       \
+      d("MuonReconstruction", MuonReconstructionAlgorithm)                                                                 \
+      d("PhotonReconstruction", PhotonReconstructionAlgorithm)                                                             \
+      d("PhotonRecovery", PhotonRecoveryAlgorithm)                                                                         \
+      d("PhotonSplitting", PhotonSplittingAlgorithm)                                                                       \
+      d("PfoCreation", PfoCreationAlgorithm)                                                                               \
+      d("PfoCreationParent", PfoCreationParentAlgorithm)                                                                   \
+      d("V0PfoCreation", V0PfoCreationAlgorithm)                                                                           \
+      d("LoopingTrackAssociation", LoopingTrackAssociationAlgorithm)                                                       \
+      d("TrackClusterAssociation", TrackClusterAssociationAlgorithm)                                                       \
+      d("TrackRecovery", TrackRecoveryAlgorithm)                                                                           \
+      d("TrackRecoveryHelix", TrackRecoveryHelixAlgorithm)                                                                 \
+      d("TrackRecoveryInteractions", TrackRecoveryInteractionsAlgorithm)                                                   \
+      d("CaloHitPreparation", CaloHitPreparationAlgorithm)                                                                 \
+      d("ClusterPreparation", ClusterPreparationAlgorithm)                                                                 \
+      d("EventPreparation", EventPreparationAlgorithm)                                                                     \
+      d("PfoPreparation", PfoPreparationAlgorithm)                                                                         \
+      d("TrackPreparation", TrackPreparationAlgorithm)                                                                     \
+      d("TrainingSoftwareCompensation", TrainingSoftwareCompensation)
 
 #define LC_ENERGY_CORRECTION_LIST(d)                                                                                   \
   d("CleanClusters", pandora::HADRONIC, lc_content::LCEnergyCorrectionPlugins::CleanCluster)                           \

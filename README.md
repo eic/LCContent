@@ -1,8 +1,21 @@
-# LCContent
-[![Key4hep build](https://github.com/PandoraPFA/LCContent/actions/workflows/key4hep-build.yaml/badge.svg)](https://github.com/PandoraPFA/LCContent/actions/workflows/key4hep-build.yaml)
-[![Coverity Scan Build Status](https://scan.coverity.com/projects/13056/badge.svg)](https://scan.coverity.com/projects/pandorapfa-lccontent)
+# LCContent (EIC Branch)
 
-Pandora algorithms and tools for Lepton Collider event reconstruction
+Pandora algorithms and tools for EIC (Electron-Ion Collider) event reconstruction
+
+**This is a minimal working set adapted from the original LCContent for lepton colliders.**
+
+## EIC Adaptation
+
+This branch contains a reduced algorithm set optimized for EIC particle flow reconstruction:
+- **Essential algorithms retained**: Clustering, track-cluster association, particle ID, PFO construction, and utilities
+- **Non-essential algorithms disabled**: MC-truth algorithms, monitoring, advanced topological associations, and linear-collider-specific modules
+- **Build time reduced**: Compilation now covers ~23 algorithms instead of 70+
+
+See [ALGORITHMS.md](ALGORITHMS.md) for details on which algorithms are included and which are disabled.
+
+## Original LCContent
+
+LCContent was originally designed for Lepton Collider (ILC/CLIC) event reconstruction and contains comprehensive Pandora particle flow algorithms.
 
 LCContent is distributed under the [GPLv3 License](http://www.gnu.org/licenses/gpl-3.0.en.html)
 

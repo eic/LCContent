@@ -42,8 +42,15 @@ if(NOT COMPILER_SUPPORTS_CXX_FLAGS)
 endif()
 
 
-file(GLOB_RECURSE LC_CONTENT_SRCS RELATIVE ${PROJECT_SOURCE_DIR} "src/*.cc")
-file(GLOB_RECURSE headers RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} "include/*.h")
+file(GLOB_RECURSE LC_CONTENT_SRCS_ALL RELATIVE ${PROJECT_SOURCE_DIR} "src/*.cc")
+file(GLOB_RECURSE headers_all RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} "include/*.h")
+
+# Exclude .disabled files and directories from build
+list(FILTER LC_CONTENT_SRCS_ALL EXCLUDE REGEX "\\.disabled")
+list(FILTER headers_all EXCLUDE REGEX "\\.disabled")
+
+set(LC_CONTENT_SRCS ${LC_CONTENT_SRCS_ALL})
+set(headers ${headers_all})
 
 add_library(${PROJECT_NAME} SHARED ${LC_CONTENT_SRCS})
 add_library(${PROJECT_NAME}::${PROJECT_NAME} ALIAS ${PROJECT_NAME})

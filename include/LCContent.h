@@ -1,7 +1,8 @@
 /**
  *  @file   LCContent/include/LCContent.h
  *
- *  @brief  Header file detailing content for use with particle flow reconstruction at an e+e- linear collider
+ *  @brief  Header file detailing content for use with particle flow reconstruction at EIC
+ *          (Electron-Ion Collider). Adapted from LCContent for lepton colliders.
  *
  *  $Log: $
  */
@@ -15,19 +16,19 @@ class LCSoftwareCompensationParameters;
 }
 
 /**
- *  @brief  LCContent class
+ *  @brief  LCContent class - Minimal algorithm set for EIC particle flow reconstruction
  */
 class LCContent {
 public:
   /**
-   *  @brief  Register all the linear collider algorithms with pandora
+   *  @brief  Register all the minimal EIC algorithms with pandora
    *
    *  @param  pandora the pandora instance with which to register content
    */
   static pandora::StatusCode RegisterAlgorithms(const pandora::Pandora& pandora);
 
   /**
-   *  @brief  Register the basic (no configuration required on user side) linear collider plugins with pandora
+   *  @brief  Register the basic (no configuration required on user side) plugins with pandora
    *
    *  @param  pandora the pandora instance with which to register content
    */

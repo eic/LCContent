@@ -9,6 +9,7 @@
 #define LC_PHOTON_RECONSTRUCTION_ALGORITHM_H 1
 
 #include "Pandora/Algorithm.h"
+#include "Plugins/ShowerProfilePlugin.h"
 
 namespace pandora {
 class TiXmlDocument;
