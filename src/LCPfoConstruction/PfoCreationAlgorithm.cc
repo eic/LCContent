@@ -81,10 +81,15 @@ StatusCode PfoCreationAlgorithm::PopulateTrackBasedPfo(const Track* const pTrack
 
   pfoParameters.m_trackList.push_back(pTrack);
 
-  // Add any cluster associated with this track to the pfo
+  // Add any cluster associated with this track to the pfo. Several tracks can be associated with the same cluster, but a
+  // cluster can only be used once: it is given to the pfo of the first track, the others are created without a cluster.
   try {
     const Cluster* const pAssociatedCluster(pTrack->GetAssociatedCluster());
-    pfoParameters.m_clusterList.push_back(pAssociatedCluster);
+    const ClusterList& clusterList(pfoParameters.m_clusterList);
+
+    if (PandoraContentApi::IsAvailable(*this, pAssociatedCluster) &&
+        (clusterList.end() == std::find(clusterList.begin(), clusterList.end(), pAssociatedCluster)))
+      pfoParameters.m_clusterList.push_back(pAssociatedCluster);
   } catch (StatusCodeException&) {
   }
 
