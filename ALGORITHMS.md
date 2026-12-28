@@ -127,6 +127,25 @@ Helpers:
 
 ---
 
+### LCFragmentRemoval (1 algorithm)
+**Purpose**: Removal of neutral fragments of charged hadron showers
+**Status**: ✅ **ENABLED** - Without it, fragments are counted in addition to the track momentum
+
+Algorithms:
+- `MainFragmentRemoval` - Merge clusters without a track into the cluster of a nearby track
+
+---
+
+### LCTopologicalAssociation (2 algorithms)
+**Purpose**: Cluster merging as part of the clustering
+**Status**: ✅ **ENABLED** - Low energy clusters only
+
+Algorithms:
+- `TopologicalAssociationParent` - Run association algorithms after the cluster formation
+- `SoftClusterMerging` - Merge soft clusters into nearby clusters
+
+---
+
 ## Disabled Algorithm Modules
 
 ### LCCheating (6 algorithms) - ❌ **DISABLED**
@@ -160,7 +179,7 @@ Helpers:
 
 ---
 
-### LCFragmentRemoval (8 algorithms) - ❌ **DISABLED**
+### LCFragmentRemoval (7 other algorithms) - ❌ **DISABLED**
 **Purpose**: Advanced fragment cleanup and photon merging  
 
 **Rationale**:
@@ -181,7 +200,7 @@ Helpers:
 
 ---
 
-### LCTopologicalAssociation (16 algorithms) - ❌ **DISABLED**
+### LCTopologicalAssociation (15 other algorithms) - ❌ **DISABLED**
 **Purpose**: Advanced topological cluster merging and splitting  
 
 **Rationale**:
@@ -199,19 +218,19 @@ Helpers:
 | Category | Kept | Disabled | Total |
 |----------|------|----------|-------|
 | **Core Algorithms** | 22 | 0 | 22 |
-| **Advanced Algorithms** | 0 | 35 | 35 |
+| **Advanced Algorithms** | 3 | 32 | 35 |
 | **Utility/Helpers** | 7 | 0 | 7 |
 | **MC-Truth/Debug** | 0 | 10 | 10 |
 | **Plugins** | 6 | 0 | 6 |
-| **Total** | **35** | **45** | **80** |
+| **Total** | **38** | **42** | **80** |
 
 **Note**: This includes algorithms, plugins, and helper classes. Pure header files (LCObjects) not counted.
 
 ## Build Impact
 
 - **Original LCContent**: ~79 .cc files, ~82 header files
-- **EIC Minimal Set**: ~34 .cc files, ~37 header files  
-- **Reduction**: ~57% fewer files to compile
+- **EIC Minimal Set**: ~37 .cc files, ~40 header files  
+- **Reduction**: ~53% fewer files to compile
 
 ## Future Re-enablement Strategy
 
