@@ -1,4 +1,10 @@
 --------------------------------------------------------------------------------------------------------------------------------------------
+TAG v3.3.0
+--------------------------------------------------------------------------------------------------------------------------------------------
+Fix PfoCreation for several tracks which are associated with the same cluster: the cluster is used in the pfo of the first track, and the others are created without a cluster. Previously, the algorithm failed and the event had no pfos.
+Enable the MainFragmentRemoval, SoftClusterMerging and TopologicalAssociationParent algorithms.
+
+--------------------------------------------------------------------------------------------------------------------------------------------
 TAG v3.2.1
 --------------------------------------------------------------------------------------------------------------------------------------------
 Support the FieldMap based persistency introduced in PandoraSDK v05-01-00, retaining support for older PandoraSDK versions.

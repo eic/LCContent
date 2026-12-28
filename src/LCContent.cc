@@ -15,6 +15,9 @@
 #include "LCClustering/ConeClusteringAlgorithm.h"
 #include "LCClustering/ForcedClusteringAlgorithm.h"
 
+// Fragment removal algorithms
+#include "LCFragmentRemoval/MainFragmentRemovalAlgorithm.h"
+
 // Particle identification algorithms
 #include "LCParticleId/FinalParticleIdAlgorithm.h"
 #include "LCParticleId/MuonReconstructionAlgorithm.h"
@@ -34,6 +37,10 @@
 #include "LCPlugins/LCPseudoLayerPlugin.h"
 #include "LCPlugins/LCShowerProfilePlugin.h"
 #include "LCPlugins/LCSoftwareCompensation.h"
+
+// Topological association algorithms
+#include "LCTopologicalAssociation/SoftClusterMergingAlgorithm.h"
+#include "LCTopologicalAssociation/TopologicalAssociationParentAlgorithm.h"
 
 // Track-cluster association algorithms
 #include "LCTrackClusterAssociation/LoopingTrackAssociationAlgorithm.h"
@@ -57,6 +64,7 @@
   d("ClusteringParent", ClusteringParentAlgorithm)                                                                         \
       d("ConeClustering", ConeClusteringAlgorithm)                                                                         \
       d("ForcedClustering", ForcedClusteringAlgorithm)                                                                     \
+      d("MainFragmentRemoval", MainFragmentRemovalAlgorithm)                                                               \
       d("FinalParticleId", FinalParticleIdAlgorithm)                                                                       \
       d("MuonReconstruction", MuonReconstructionAlgorithm)                                                                 \
       d("PhotonReconstruction", PhotonReconstructionAlgorithm)                                                             \
@@ -65,6 +73,8 @@
       d("PfoCreation", PfoCreationAlgorithm)                                                                               \
       d("PfoCreationParent", PfoCreationParentAlgorithm)                                                                   \
       d("V0PfoCreation", V0PfoCreationAlgorithm)                                                                           \
+      d("SoftClusterMerging", SoftClusterMergingAlgorithm)                                                                 \
+      d("TopologicalAssociationParent", TopologicalAssociationParentAlgorithm)                                             \
       d("LoopingTrackAssociation", LoopingTrackAssociationAlgorithm)                                                       \
       d("TrackClusterAssociation", TrackClusterAssociationAlgorithm)                                                       \
       d("TrackRecovery", TrackRecoveryAlgorithm)                                                                           \

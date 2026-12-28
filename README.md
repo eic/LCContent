@@ -9,7 +9,7 @@ Pandora algorithms and tools for EIC (Electron-Ion Collider) event reconstructio
 This branch contains a reduced algorithm set optimized for EIC particle flow reconstruction:
 - **Essential algorithms retained**: Clustering, track-cluster association, particle ID, PFO construction, and utilities
 - **Non-essential algorithms disabled**: MC-truth algorithms, monitoring, advanced topological associations, and linear-collider-specific modules
-- **Build time reduced**: Compilation now covers ~23 algorithms instead of 70+
+- **Build time reduced**: Compilation now covers ~26 algorithms instead of 70+
 
 See [ALGORITHMS.md](ALGORITHMS.md) for details on which algorithms are included and which are disabled.
 
