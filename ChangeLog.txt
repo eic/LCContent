@@ -1,4 +1,10 @@
 --------------------------------------------------------------------------------------------------------------------------------------------
+TAG v5.1.1.1
+--------------------------------------------------------------------------------------------------------------------------------------------
+Merge the upstream LCContent, up to c477b14 (after v05-01-01).
+The version now follows the upstream one, with a fourth number for the releases of this fork on top of it.
+
+--------------------------------------------------------------------------------------------------------------------------------------------
 TAG v3.3.0
 --------------------------------------------------------------------------------------------------------------------------------------------
 Fix PfoCreation for several tracks which are associated with the same cluster: the cluster is used in the pfo of the first track, and the others are created without a cluster. Previously, the algorithm failed and the event had no pfos.

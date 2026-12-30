@@ -11,10 +11,14 @@ if(NOT LC_CONTENT_LIBRARY_NAME STREQUAL "LCPandoraContent")
 endif()
 project(${LC_CONTENT_LIBRARY_NAME} LANGUAGES CXX)
 
-set(${PROJECT_NAME}_VERSION_MAJOR 03)
-set(${PROJECT_NAME}_VERSION_MINOR 03)
-set(${PROJECT_NAME}_VERSION_PATCH 00)
-set(${PROJECT_NAME}_VERSION "${${PROJECT_NAME}_VERSION_MAJOR}.${${PROJECT_NAME}_VERSION_MINOR}.${${PROJECT_NAME}_VERSION_PATCH}")
+# The first three numbers are the version of the upstream LCContent which this is based on. The
+# fourth number counts the releases of this fork on top of it, so that this version is newer than
+# the upstream one, and older than the next upstream one.
+set(${PROJECT_NAME}_VERSION_MAJOR 05)
+set(${PROJECT_NAME}_VERSION_MINOR 01)
+set(${PROJECT_NAME}_VERSION_PATCH 01)
+set(${PROJECT_NAME}_VERSION_TWEAK 1)
+set(${PROJECT_NAME}_VERSION "${${PROJECT_NAME}_VERSION_MAJOR}.${${PROJECT_NAME}_VERSION_MINOR}.${${PROJECT_NAME}_VERSION_PATCH}.${${PROJECT_NAME}_VERSION_TWEAK}")
 
 include(GNUInstallDirs)
 
